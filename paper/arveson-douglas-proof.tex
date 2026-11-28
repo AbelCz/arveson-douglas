@@ -1,0 +1,546 @@
+\documentclass[11pt]{article}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,hyperref}
+\hypersetup{unicode=true,pdfauthor={Ábel Czupor},pdftitle={Gaussian polynomial division and essential normality of homogeneous Drury--Arveson quotients}}
+\AtBeginDocument{\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}}
+
+\setlength{\emergencystretch}{1em}
+\title{Gaussian polynomial division and essential normality of homogeneous Drury--Arveson quotients}
+\author{\'{A}bel Czupor}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present a proof candidate for the dimension-dependent scalar homogeneous
+Arveson--Douglas conjecture. For every proper homogeneous ideal, including
+nonradical ideals, the compressed coordinate commutators have summable
+powers of their singular values whenever the exponent exceeds the complex
+dimension of the affine zero set. The argument uses uniform polynomial
+division in two Gaussian variables. A companion Lean development checks the
+graded formulation, the identification of the compressed coordinate
+operators, and the Schatten conclusion. Independent specialist review is
+invited.
+\end{abstract}
+\paragraph{Theorem.}
+Let \(1\le d<\infty\) and let \(I\) be any proper homogeneous ideal
+in \(\mathbb C[z_1,\ldots,z_d]\), including nonradical ideals.
+In the Drury--Arveson space \(H^2_d\) with reproducing kernel
+\((1-\langle z,w\rangle)^{-1}\), put \(Q=H^2_d\ominus\overline I\)
+and \(S_i=P_Q M_{z_i}|_Q\). All the compressed cross-commutators satisfy
+\[
+ [S_i^*,S_j]\in\mathcal S^p(Q)
+ \qquad(1\le i,j\le d,\quad p>\dim_{\mathbb C} Z(I)).
+\]
+The dimension is that of the affine zero set. This is the statement of
+\href{https://top500.konsti.xyz/#problem-470}{Top 500 problem 470};
+see also Arici--Ge--Gerontogiannis,
+\href{https://arxiv.org/html/2610.09836v1}{Conjecture 2.3}.
+
+\paragraph{Division estimate.}
+Write \(d\gamma(z)=\pi^{-d}e^{-|z|^2}dV(z)\), and \(H_m\) for the
+homogeneous polynomials of degree \(m\), with \(H_m=0\) for \(m<0\).
+For each fixed \(I\) there exist \(D\) and \(C_I<\infty\) such that,
+for any homogeneous basis \(p_l\) of \(I\cap\mathcal P_{\le D}\),
+every \(n\ge0\) and \(F\in I\cap H_n\) admit \(c_l\in H_{n-\deg p_l}\)
+satisfying
+\[
+ \begin{gathered}F(z)=\sum_l p_l(z)c_l(z),\\
+ \iint\!\left|\sum_l p_l(z+w)c_l(z)\right|^2
+              d\gamma(w)d\gamma(z)\le C_I\|F\|_{L^2(\gamma)}^2 .\end{gathered}
+\]
+The proof constructs bounded local holomorphic decompositions using
+polynomial kernel columns. A finite sequence of such decompositions
+and a Gaussian \(\bar\partial\) estimate yield a global lift. The
+coefficient of \(w_i\) in the lift bounds the part of \(\partial_i F\)
+orthogonal to \(I\), giving a commutator norm bound in grade \(n\)
+of \((2+C_I)/(n+1)\).
+
+\section*{Uniform polynomial kernels by a Laurent coefficient split}
+
+For a power series on a polydisk put
+\(\|f\|_{A_r^k}=\sum_\alpha |f_\alpha|r^{|\alpha|}\).
+Use the sum of entry norms on vectors and matrices. The product estimate
+has constant one, also for matrix multiplication. The mixed algebra
+\(W_k\) uses the unweighted absolutely summable coefficient arrays on
+\(\mathbb Z\times\mathbb N^{k-1}\) with convolution. Splitting in the
+first exponent into \(n\ge0\) and \(n<0\) is contractive. Identify
+\(A_1^k\) with the closed subalgebra supported in \(n\ge0\).
+A linear substitution into these algebras is contractive on the scalar
+power series if the norm of each substituted coordinate is at most the
+input radius. This follows term by term from absolute summability.
+
+\paragraph{Claim.}
+For integers \(k,m,b,s\ge0\) there are \(L,N,C<\infty\) and \(r>0\),
+\(r\le1\), with the following property. For each \(b\)-by-\(s\)
+polynomial matrix \(A\) of total degree at most \(m\) there is a list
+of at most \(N\) polynomial kernel columns of degree at most \(L\)
+and \(A_1^k\) norm at most \(C\). Every \(H\in(A_1^k)^s\) with
+\(AH=0\) has a representation in those columns with scalar
+\(A_r^k\) coefficients linear in \(H\), whose summed norms are at most
+\(C\|H\|_{A_1^k}\). The list can be chosen before \(H\).
+No bound on the coefficient norm of \(A\) is assumed.
+
+For \(k=0\) or a constant matrix use an orthonormal kernel basis.
+The zero matrix and full rational column rank give the identity frame
+and the empty frame respectively. For the latter assertion a nonzero
+pivot determinant annihilates every kernel input and the ordinary
+power-series ring is an integral domain. This handles zero sizes as
+well. Suppose \(k,m>0\) and the rational rank \(q\) satisfies
+\(0<q<s\). Put \(h=s-q,\ j=ks^2m,\ D_j=\binom{k+j}{k}\).
+The kernel polynomials of degree at most \(j\) form a space \(E\) of
+dimension greater than \((h-1)D_j\). Indeed the \(h\) complementary
+adjugate columns using any nonzero \(q\)-minor have degree at most
+\(a=qm\) and are independent over the rational field. Their polynomial
+multiples through degree \(j-a\) supply \(hD_{j-a}\) dimensions.
+Counting monomials gives \(D_j-D_{j-a}\le a\binom{k+j}{k-1}\), whereas
+\(kD_j=(j+1)\binom{k+j}{k-1}\) and \(j+1>hak\).
+
+Take \(D_j\) unisolvent simplex nodes \(u_\beta=\beta/(8(j+1))\),
+\(|\beta|\le j\), in the ball of radius \(1/8\). Unisolvence follows
+from the unit triangular matrix of the products of binomial polynomials
+at the integer nodes. Let \(\mu>0\) be the least singular value of
+scalar sampling for the factorial coefficient norm. The same lower
+bound holds on vector polynomials by direct sum. Project evaluation
+at each node onto its first \(h-1\) left singular directions on \(E\).
+There is a common unit null vector of the projected evaluations by
+the strict dimension inequality. Sampling this vector shows that at
+some node evaluation has \(h\)-th singular value at least
+\(\mu/\sqrt{D_j}\). Select the first \(h\) right singular vectors as
+polynomial columns \(P\). Cauchy--Binet selects coordinate rows \(J\)
+such that \(B=\det(JP)\) has absolute value at that node at least
+\(b_0=(\mu/\sqrt{D_j})^h/\sqrt{\binom{s}{h}}\).
+
+Take a unitary change \(z=U(x,y)\) whose first axis contains this node,
+and write it in these coordinates as \((t_0,0)\), \(0\le t_0\le1/8\).
+For a zero node any direction suffices. The entries of \(P\) in these
+coordinates have uniform \(A_1^k\) norm since their factorial norms
+are unchanged and the degrees and sizes are bounded. In the rest of
+the calculation the polynomial symbols are in these coordinates.
+Put \(g=hj,\ \delta=1/(18(g+2))\). Among the \(g+1\) numbers
+\(1/3+(l+1)/(6(g+2)),\ 0\le l\le g\), select \(R\) separated from
+the moduli of all roots of \(B(x,0)\) by at least \(\delta\). This
+works as the spacings exceed \(2\delta\) and \(B(t_0,0)\ne0\).
+
+We need an inverse in the coefficient algebra, including at transverse
+parameters. If \(|\zeta|<R\), the inverse of \(Ru-\zeta\) is a negative
+geometric series in \(u\); if \(|\zeta|>R\), it is a nonnegative one.
+In both cases its \(W_1\) norm is exactly \(1/|R-|\zeta||\).
+The constant leading coefficient of \(B(x,0)\) in its factorization
+can be arbitrarily small. Retaining \(B(t_0,0)\) gives instead
+\[
+ \|B(Ru,0)^{-1}\|_{W_1}
+ \le |B(t_0,0)|^{-1}
+   \prod_{\zeta}\frac{|t_0-\zeta|}{|R-|\zeta||}
+ \le b_0^{-1}(1+1/\delta)^g=:M .
+\]
+Indeed \(|t_0-\zeta|\le |R-|\zeta||+t_0+R\). Constants and empty
+products are included. The \(A_1^k\) norm of \(B\) is at most a
+parameter-only \(D\) by multiplication of the normalized columns.
+Thus \(\|B(Ru,\rho v)-B(Ru,0)\|_{W_k}\le\rho D\) for \(0<\rho\le1\).
+Fix \(\rho=\min(1/(4k),1/[2(1+MD)])\). The geometric Neumann series
+gives \(\|B(Ru,\rho v)^{-1}\|_{W_k}\le2M\). Multiplying by the
+cofactor matrix gives a uniform bound \(K\) for \((JP)^{-1}\) there.
+
+In the scaled variables \(x=Ru,y=\rho v\) denote substituted objects
+by tildes. The map from the original \(H\) to \(\widetilde H\) in
+\(A_1^k\) is contractive since \(R+(k-1)\rho<1\).
+Put \(v_H=(J\widetilde P)^{-1}J\widetilde H\in W_k^h\).
+Here the following algebraic detail avoids any regular-fiber assumption.
+Over the rational field the rows of
+\(D_P=B\,1_s-P\operatorname{adj}(JP)J\) annihilate \(\ker A\),
+since the selected \(P\) form a basis there. They belong to the
+rational row span of \(A\). Clearing denominators yields a nonzero
+polynomial \(a\) and a polynomial matrix \(V\) with \(aD_P=VA\).
+Following the invertible linear substitution, \(\widetilde a\)
+is still a nonzero polynomial. Hence \(\widetilde D_P\widetilde H=0\)
+in ordinary power series by cancellation there. Only now pass to
+\(W_k\) and multiply by the inverse determinant. This proves
+\(\widetilde P v_H=\widetilde H\) without cancellation in the bilateral
+Wiener algebra, which need not be an integral domain.
+
+Write \(v_H=v_++v_-\) by nonnegative and strictly negative
+longitudinal exponents. The exact residual is
+\[
+ Q=\widetilde H-\widetilde P v_+=\widetilde P v_-
+    =\sum_{t=0}^{j-1}u^t Q_t(v).
+\]
+The first expression eliminates all negative powers. The second
+eliminates powers \(\ge j\), because \(P\) has degree at most \(j\). Hence
+\[\sum_t\|Q_t\|_{A_1^{k-1}}\le
+\|\widetilde P\|_{A_1^k}K\|H\|_{A_1^k}.\]
+Also \(\widetilde A Q=0\) because both terms in the first expression
+are kernel inputs. Write \(\widetilde A=\sum_{l=0}^m u^l A_l(v)\).
+For \(0\le n<j+m\) record the vector equation
+\(\sum_{t=0}^{j-1} A_{n-t}Q_t=0\), taking missing \(A_l=0\).
+These are precisely all equations for this polynomial product. The
+matrix on the coefficient array has \(sj\) columns, \(b(j+m)\)
+rows and transverse total degree at most \(m\).
+
+Use the claim in dimension \(k-1\) on that matrix, with parameters
+\(L',N',C',r'\). It supplies polynomial columns \(p_\lambda(v)\)
+in coefficient arrays and scalar coefficients \(g_\lambda(v)\) in
+\(A_{r'}^{k-1}\). Decode each column to
+\(\widehat p_\lambda(u,v)=\sum_{t<j}u^t(p_\lambda)_t(v)\); the full
+list of equations proves \(\widetilde A\widehat p_\lambda=0\)
+as a polynomial identity. Its total degree is at most \(j-1+L'\);
+its \(A_1^k\) norm equals the summed norm of that coefficient array.
+In the representation of \(\widetilde H\) use \(\widetilde P\) with
+coefficients \(v_+\), and these decoded columns with \(g_\lambda\).
+This identity holds in \(A_{r'}^k\) and also with longitudinal
+radius one and transverse radius \(r'\).
+
+Returning to the original variables takes \(u=(U^*z)_1/R\),
+\(v=(U^*z)'/\rho\). Choose
+\(r=\min(1/3,\rho r')/(2\sqrt{k})\), which makes the pullback of those
+scalar coefficient spaces contractive by the row sums of \(U^*\).
+Pulling the polynomial columns back on the unit polydisk costs at
+most \(\max(1,\sqrt{k}/R,\sqrt{k}/\rho)^{j-1+L'}\) for each decoded
+column, and the original \(P\) already have bounded norms. Since \(R\ge 1/3\), this cost
+is bounded independently of the selected circle. Thus one
+can take \(L=\max(j,j-1+L')\), \(N=h+N'\), and a finite \(C\) from
+these displayed bounds and the induction bound. All decisions selecting
+frames depend on the matrix alone. All coefficient operators on \(H\)
+are linear. Taking the maximum of the constants and minimum of the
+radii over the finitely many rank choices proves the claim.
+
+\paragraph{Transfer to the required ordinary-ball lemma.}
+For a bounded holomorphic \(H\) on the open Euclidean unit ball,
+choose \(\sigma=1/(4\sqrt{k})\). Its sup norm bounds every entry on
+the closed \(2\sigma\)-polydisk. Multivariate Cauchy estimates give
+\(\|H(\sigma\,\cdot)\|_{A_1^k}\le s\,2^k\sup_B |H|\).
+Apply the claim to \(A(\sigma\,\cdot)\), and undo the common scaling.
+The output ball has radius \(\sigma r\). An \(A_1^k\)-bounded polynomial
+column of total degree \(L\) costs at most
+\(\sqrt{L!}\sigma^{-L}\) times that bound in the factorial norm after
+pullback. Each \(A_r^k\) coefficient bounds its supremum on the output
+ball. A holomorphic input with infinite supremum still has a finite
+supremum on any relatively compact concentric ball, so an initial
+fixed shrink gives existence there as well. This derives the local
+kernel estimate through every rational rank without differentiating a
+parameter-dependent contour or extending a pointwise lift across a rank drop.
+It is a verification of the local input. Its use in the global
+polynomial division argument is a separate implication.
+
+\section*{One finite complex and its local estimates}
+Put \(d\gamma=\pi^{-d}e^{-|z|^2}dV\), so the squared Gaussian norm
+of a monomial \(z^\alpha\) is \(\alpha!\). Fix a row \(A\) of
+polynomial generators of \(I\). The zero ideal is handled directly
+by the ambient commutator computation below. Put \(E_0=\mathbb C\).
+
+We first specify the cutoff of \(E_1=I\cap\mathcal P_{\le L_1}\).
+Take \(L_1\) at least the maximum generator degree and the output
+degree in the ordinary-ball kernel lemma for the matrix \((1,-A/t)\),
+where only its size and degree bound are used. For every center \(a\)
+and local input \(F=A f\) with a holomorphic preimage, take
+\(z=a+\rho x\), \(0<\rho\le1\). On \(|x|<1/2\) the preimage is
+bounded if originally defined on \(|x|<1\). Choose \(t>0\) small
+enough that \(t\|f\|_{\infty,1/2}\le\|F\|_{\infty,1}\) for
+nonzero \(F\); zero can be lifted by zero. Rescale the half-ball to
+the unit ball. Apply the lemma to the graph vector \((F,tf)\).
+The top parts of its bounded polynomial kernel columns are in the
+polynomial image of the rescaled \(A\), since the graph equation is
+an identity of polynomials. After undoing both affine changes, they
+are elements of \(E_1\). This constructs local holomorphic \(E_1\)
+coefficients with exact evaluation equal to \(F\). Normalized-column
+norms and scalar coefficient bounds in the rescaled variables use
+only the complexity parameters, independent of the preimage and \(t\).
+The same construction applies to any entire scalar multiple of \(F\)
+by multiplying the initial preimage by that scalar.
+
+Set \(P_1(z)e=e(z)\). Successively through \(s=d+1\) choose \(L_s\)
+for \(s\ge2\) as the output degree bound of the ordinary-ball kernel
+lemma for matrices of the size and degree of \(P_{s-1}\), with the
+preceding spaces and cutoffs already fixed. The kernel equation below is
+a polynomial identity. Use
+\[
+ E_s=\{e\in\mathcal P_{\le L_s}(E_{s-1}):P_{s-1}(z)e(z)=0\},\qquad P_s(z)e=e(z).
+\]
+Thus \(P_{s-1}P_s=0\). If a coefficient space is zero, all subsequent
+kernel spaces may be taken zero. The zero target local equations then
+have the unique zero lift in the zero space.
+
+Define isometric embeddings \(T_{0,a}=1\),
+\(T_{s,a}e=T_{s-1,a}(e(a+w_s))\) into polynomials in \(s\) independent
+Gaussian slots. Use the norm \(|e|_{s,a}=\|T_{s,a}e\|\).
+Injectivity follows by induction and uniqueness for vector polynomials
+in the last slot. Changing \(a\) translates every slot, whose respective
+degrees are at most \(L_i\). On factorial normed polynomials of bounded
+degree \(L_i\), differentiation in a unit direction has norm at most
+\(\sqrt{L_i}\) by the normalized monomial basis and unitary invariance.
+Exponentiating the sum of these commuting nilpotent directional
+derivatives gives in either direction the comparison factor
+\[
+ J_s(u)=\sum_{\ell=0}^{\sum_{i\le s}L_i}
+            \frac{(u\sum_{i\le s}\sqrt{L_i})^\ell}{\ell!},\qquad
+ u=|a-b|.
+\]
+Put \(J_0=1\). Evaluating at \(w_s=0\) is a contraction, hence
+\(P_s(a)\) contracts the \(s\)-th norm into the preceding norm.
+The fields are continuous and locally equivalent to fixed norms by
+the comparison formula.
+
+For \(s\ge2\) let \(H\) be a holomorphic kernel section of \(P_{s-1}\)
+on \(B(a,\rho)\). Choose a linear isometry \(V\) from the frozen
+\(E_{s-1}\) at \(a\) to standard Euclidean coordinates. In ball
+coordinates apply the lemma to \(P_{s-1}(a+\rho x)V^{-1}\) and
+\(VH(a+\rho x)\). Each normalized column \(p=\sum p_\alpha x^\alpha\)
+pulls back to \(e(z)=V^{-1}p((z-a)/\rho)\in E_s\), with exact cost
+\[
+ |e|_{s,a}^2=\sum_\alpha\alpha!\rho^{-2|\alpha|}\|p_\alpha\|^2 .
+\]
+For \(s=1\) the first-step construction uses the same formula with
+the extra half-ball rescaling. The returned coefficients therefore
+give, on a ball \(B(a,r_s\rho)\), an exact holomorphic lift with a
+supremum bound from the input; \(r_s>0\) depends only on that step.
+For fixed \(\rho\) the constant is independent of \(a\). Explicitly,
+going from the antecedent frozen norm to its moving input norm and
+from the returned frozen norm to its moving output norm costs at
+most \(J_{s-1}(\rho)J_s(\rho)\). To include the Gaussian half-density,
+first multiply the input by the holomorphic scalar
+\(e^{-z\cdot\bar a+|a|^2/2}\), then divide the output by that scalar.
+Its modulus times \(e^{-|z-a|^2/2}\) equals \(e^{-|z|^2/2}\).
+This costs at most \(e^{\rho^2/2}\) in the supremum estimate.
+For the first step all initial inputs below have global polynomial
+preimages before this twist.
+
+\section*{Gaussian division using one-variable Cauchy--Green operators}
+We now solve the positive-degree Dolbeault equations in each of these moving norms.
+
+For one variable use \(d\nu(w)=dA(w)/\pi\). Define
+\[
+ C f(z)=\int_{\mathbb C}
+ \frac{e^{z\bar w-|w|^2}}{z-w}f(w)\,d\nu(w),\qquad
+ P f(z)=\int_{\mathbb C} e^{z\bar w-|w|^2}f(w)\,d\nu(w).
+\]
+Both kernels are locally integrable at the diagonal. The formulas initially act on compact smooth inputs. The absolute-kernel bounds below give convergence almost everywhere for the weighted square-integrable inputs. Write
+\(D=\partial_{\bar z}\). Cauchy--Green gives \(DC f=f\), since the
+exponential is holomorphic in \(z\), equals one at \(z=w\), and
+\(D_z((z-w)^{-1})=\pi\delta_w\) relative to area.
+Integration by parts gives \(CD f=f-P f\): the
+\(\partial_{\bar w}\) derivative of the exponential is
+\((z-w)e^{z\bar w-|w|^2}\), and the derivative of the singular
+factor is minus the same delta on the diagonal. First apply these
+identities to compact smooth functions.
+
+After multiplying input and output by their Gaussian half-densities
+the integral kernels have absolute values respectively
+\(e^{-|z-w|^2/2}/|z-w|\) and \(e^{-|z-w|^2/2}\), relative to
+\(d\nu\). In any one coordinate of \(\mathbb C^k\) they act with
+the other coordinates fixed. If \(|v|_z\le
+C_0(1+|z-w|)^L|v|_w\), their operator norms on weighted vector
+\(L^2\) are bounded by the \(L^1(d\nu)\) norms of these kernels
+times \(C_0(1+|z-w|)^L\), by Young's inequality on each coordinate
+line and Fubini. Thus every finite composition of them is bounded
+in exactly the required moving jet metric.
+
+The functions whose half-densities are Schwartz form a common invariant
+core for the calculation. Indeed with \(u=z-w\) the two conjugated
+operators average translations of the input against
+\(e^{-|u|^2/2}e^{-i\operatorname{Im}(z\bar u)}\), multiplied by
+\(1/u\) for \(C\). Each output derivative can be passed to the translated
+input or the phase, at polynomial cost in \(u\). Every polynomial weight
+at \(z\) is bounded by products of such weights at \(z-u\) and at \(u\);
+the singularity remains integrable. This also proves continuity in Schwartz
+seminorms. The conjugated derivative is an ordinary derivative plus a
+linear multiplier and preserves this core. Smooth compact cutoffs of
+Schwartz half-densities converge in its seminorms, so the identities for
+\(D,C,P\) pass to the core.
+
+On exterior forms let \(d=\sum_j\epsilon_jD_j\),
+\(s_j=\iota_j C_j\), and \(\pi_j=\iota_j\epsilon_jP_j\), where
+\(\epsilon_j\) wedges with \(d\bar z_j\) and \(\iota_j\) contracts it.
+The cross terms in \(ds_j+s_jd\) vanish by anticommutation
+for distinct indices. At the matching index the two one-variable
+identities give \(ds_j+s_jd=1-\pi_j\), since
+\(\epsilon_j\iota_j+\iota_j\epsilon_j=1\).
+In particular \(d\pi_j=\pi_jd\) by \(d^2=0\). For the displayed order set
+\[
+ H=s_1+\pi_1s_2+\cdots+\pi_1\cdots\pi_{k-1}s_k .
+\]
+Then \(dH+Hd=1-\pi_1\cdots\pi_k\) by telescoping, for any finite \(k\).
+Every positive-degree component contains some \(d\bar z_j\), so the last
+product vanishes on it. The operator \(H\) is bounded in the moving
+norm by the coordinate estimates. For a distributionally closed
+positive-degree form \(b\) in that space, cut off on increasing balls
+using cutoffs with bounded derivatives. On each compact set mollify in
+the ordinary Euclidean norm, equivalent there to the moving norm with its
+Gaussian density. This gives compact smooth forms \(b_n\to b\)
+and \(db_n\to0\) in moving norm by a diagonal choice, because
+\(d(\chi_n b)=d\chi_n\wedge b\) tends to zero. The homotopy identity
+on these inputs now gives \(dHb=b\) in distributions. No unweighted
+global integrability of the coefficient array was used.
+
+The primitive applies at every level of the finite complex, including top exterior degree.
+
+\section*{Globalization with the specified complex}
+Let \(F\in I\) be a polynomial. Write \(D=\bar\partial\).
+Choose \(b_0=r_1/2\) and \(b_j=r_{j+1}b_{j-1}/4\) for
+\(1\le j\le d\), taking all \(r_s\le1\).
+Take a lattice smooth partition of unity \((\chi_i)\) on
+\(\mathbb C^d\) with supports in radius-\(\eta\) balls about their
+lattice centers, \(\eta<\min_j b_j/10\).
+For example translate a nonnegative compact smooth bump positive on
+a covering ball of smaller radius, then divide its translates by
+their sum. Local overlap is bounded, and all first derivatives are
+bounded since the denominator is positive and periodic.
+Use only tuples with intersecting closed supports. For a singleton
+solve \(P_1 c_i^0=F\) on radius \(b_0\) at its center, using radius
+one input. For a tuple of \(j+1\) distinct indices use its least
+index center \(a\), and extend tuple cochains alternatingly.
+Solve \(P_{j+1}c^j=(\delta c^{j-1})\) there on radius \(b_j\).
+Every face cochain is defined on \(B(a,b_{j-1}/2)\) since all centers
+are within \(2\eta\) of one another. On that whole ball the coboundary
+is a kernel section by \(P_j\delta c^{j-1}=\delta\delta c^{j-2}=0\)
+(or \(\delta F=0\)). All lower-face equations used in this identity
+hold on that ball by the same inclusions and nesting. The local lift
+from input radius \(b_{j-1}/2\) gives output radius \(2b_j\).
+This margin also permits multiplication by cutoffs and smooth extension
+of every summand by zero. For repeated indices use a zero alternating
+cochain. All finite cochain bounds are uniform in the lattice centers
+and in \(F\), in terms of the supremum of \(|F|e^{-|z|^2/2}\) on
+the radius-\((1+2\eta)\) ball about the tuple center: every unit
+input ball of a singleton face lies there. Only finitely many levels
+and input radii occur.
+
+With all ordered indices summed, form the \(E_{j+1}\)-valued
+\((0,j)\)-form
+\[
+ a_j=\sum_{i_0,\ldots,i_j}
+       \chi_{i_0}D\chi_{i_1}\wedge\cdots\wedge D\chi_{i_j}
+                         c^j_{i_0\ldots i_j}.
+\]
+Then \(P_1a_0=F\). Expanding the alternating coboundary gives
+\(P_{j+1}a_j=Da_{j-1}\): omission of the first index uses
+\(\sum\chi_i=1\), while each other omission sums a factor
+\(\sum D\chi_i=0\). Holomorphy of the cochains removes derivatives
+of their coefficients. The sums of the expressions over omitted
+indices are legitimate pointwise since every retained product is
+supported in the domain of its cochain. Write
+\(\|a_j\|_j'\) for the Gaussian \(L^2\) norm on forms with the
+\(E_{j+1}\) moving metric. There are constants \(M_j\) such that
+\(\|a_j\|_j'\le M_j\|F\|_\gamma\). In detail bounded overlap bounds
+the squared pointwise sum by a constant times the sum of squared
+summands; there are uniformly boundedly many tuples per center.
+Integrating each on its support costs a fixed volume times the squared
+Gaussian-normalized local supremum. At each test point a centered
+holomorphic Gaussian twist and the submean inequality bound this square
+by a constant times the integral of \(|F|^2d\gamma\) on the unit ball
+at that point. The enlarged lattice balls have uniformly bounded
+overlap, giving the asserted global norms.
+
+In each moving space the product Gaussian solver above gives a
+positive-degree primitive with a common norm bound \(K\), by the
+polynomial \(J_s\) comparison. Set \(t_d=a_d\), closed by degree.
+For \(j=d,d-1,\ldots,1\), solve \(D v_j=t_j\) in \(E_{j+1}\)
+and set \(t_{j-1}=a_{j-1}-P_{j+1}v_j\). This is closed since
+\(Da_{j-1}=P_{j+1}a_j\), \(P_{j+1}P_{j+2}=0\), and holomorphic
+polynomial matrices commute with the distributional differential.
+All derivatives in these identities are distributions of locally
+square-integrable coefficient arrays, and the displayed right sides
+belong to the indicated global moving spaces by contractivity. Now
+\(c=t_0\) is an entire \(E_1\)-valued lift by the distributional
+holomorphic Weyl lemma, \(P_1c=F\), and
+\[
+ \|c\|_{L^2(E_1,\gamma)}
+   \le (M_0+KM_1+\cdots+K^dM_d)\|F\|_\gamma=:B_I\|F\|_\gamma .
+\]
+
+\section*{The exact division estimate and the quotient}
+Fix a homogeneous basis \(p_l\) of \(E_1\), with \(d_l=\deg p_l\).
+For \(F\in I_n\) form \(G(z,w)=\sum_l p_l(z+w)c_l(z)\) from the
+entire lift. Its product Gaussian squared norm is exactly the preceding
+squared moving norm by Tonelli. Monomials of distinct total degree
+are orthogonal, and the degree-\(n\) block of this entire Gaussian
+function is
+\(G_n=\sum_l p_l(z+w)c_{l,n-d_l}(z)\), where negative Taylor degrees
+are zero. One has \(G_n(z,0)=F\) by Taylor coefficients. Hence for
+all \(n\) this is a polynomial lift with squared norm at most
+\(B_I^2\|F\|_\gamma^2\). This gives \(D=L_1\) and \(C_I=B_I^2\), both fixed before \(n\).
+The coefficient \(h_i(z)\) of \(w_i\) alone satisfies
+\[
+ h_i=\sum_l(\partial_i p_l)c_{l,n-d_l},\qquad
+ \partial_i F-h_i=\sum_l p_l\,\partial_i c_{l,n-d_l}\in I_{n-1}
+\]
+for \(n\ge1\). Gaussian monomial orthogonality in \(w\) gives
+\[\|h_i\|_\gamma\le\|G_n\|_{L^2(\gamma\otimes\gamma)}\le B_I\|F\|_\gamma .\]
+Thus the projected derivative on \(I_n\) has Gaussian operator norm
+at most \(B_I\), with zero target in grade \(-1\).
+
+On each grade the Gaussian adjoint of \(\partial_i\) is coordinate
+multiplication, by factorial monomial norms. The reproducing kernel
+expansion gives the Drury--Arveson squared norm on grade \(n\) as
+\(1/n!\) times the Gaussian squared norm. Because \(I\) is homogeneous,
+its norm closure has grade \(I_n\), and its orthocomplement has grade
+\(Q_n=H_n\ominus I_n\) with identical orthogonal projections under
+either norm. Therefore \(W_{i,n}=P_{I_{n+1}} M_i|_{Q_n}\) has DA
+operator norm at most \(B_I/\sqrt{n+1}\).
+The invariant ideal closure gives \(M_i^*Q\subset Q\). Inserting
+\(1-P_{I_{n+1}}\) into \(S_i^*S_j\) and using coinvariance in
+\(S_jS_i^*\) gives
+\[
+ [S_i^*,S_j]|_{Q_n}=
+ P_{Q_n}[M_i^*,M_j]|_{Q_n}-W_{i,n}^*W_{j,n}.
+\]
+For \(n\ge1\), the DA adjoint on grade \(n\) is \(\partial_i/n\).
+The product rule yields the ambient commutator
+\((\delta_{ij}-M_j M_i^*)/(n+1)\), of norm at most \(2/(n+1)\)
+since each shift is a contraction. At grade zero the ambient
+commutator is \(\delta_{ij}\). Thus the quotient block has norm at
+most \((2+B_I^2)/(n+1)\). For \(r=\dim_{\mathbb C}Z(I)>0\)
+the Hilbert polynomial of the graded polynomial quotient gives
+\(\dim Q_n=O_I((n+1)^{r-1})\), since its Krull dimension equals that
+of the affine zero set. Counting at most this many singular values
+on each mutually orthogonal grade gives a finite \(p\)-power sum
+for every \(p>r\), by comparison with \(\sum (n+1)^{r-1-p}\).
+When \(r=0\), the graded quotient has finite length and every
+commutator belongs to every positive Schatten class. Every projection
+and polynomial quotient in the calculation uses the original ideal.
+\section*{Formal verification and scope}
+The Lean development is pinned to Lean 4.19.0. Its Mathlib commit is
+\begin{quote}\small\ttfamily c44e0c8ee63ca166450922a373c7409c5d26b00b\end{quote}
+Its final statement is
+\begin{quote}\small\ttfamily AD470.DAGrade.homogeneous\_quotient\_schatten\end{quote}
+The theorem takes a natural upper bound \(r\) on the Krull dimension of
+the coordinate ring of \(Z(I)\) and a real \(p>r\); take \(r\) equal to
+the dimension of the affine zero set. The Lean proof uses cumulative
+graded ranks from Noether normalization and dyadic summation in place
+of the pointwise Hilbert-polynomial argument above. It constructs a
+complete orthonormal basis for the Gram operator of each commutator,
+with the squares of its singular values as eigenvalues.
+
+The verified operator identification uses the following declarations:
+\begin{quote}\small\ttfamily
+polynomialIdealClosure\_exact\\
+exactQuotientIso\\
+ambient\_shift\_homogeneous\_polynomial\\
+exact\_compressed\_coordinate\_conjugacy
+\end{quote}
+The coefficient norm on monomials is
+\(\|z^\alpha\|^2=\alpha!/|\alpha|!\), as in the standard
+Drury--Arveson model. By Cauchy--Schwarz and the multinomial theorem,
+every coefficient sequence of finite norm defines a power series
+convergent uniformly on smaller balls: the sum of the squared dual
+weights is \((1-\|z\|^2)^{-1}\). Polynomial truncations are dense.
+The verified conjugacy therefore identifies the operators on the
+orthogonal complement of the closure of the original ideal, not
+of its radical. Passing to the radical only identifies the
+dimension of the zero set.
+
+A fresh build of the relevant project sources followed by
+\texttt{lean --trust=0} checked the endpoint and the operator
+identification. The axiom audits list only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+This is a preprint and has not been independently refereed.
+We make no claim for higher-multiplicity or nonhomogeneous modules,
+or for strong Schatten membership at the critical exponent.
+
+\paragraph{References and provenance.}
+See W. Arveson, \href{https://arxiv.org/abs/math/0308104}{\emph{p-Summable Commutators in Dimension d}};
+R. G. Douglas, \href{https://jot.theta.ro/jot/archive/2006-055-001/2006-055-001-005.html}{\emph{Essentially Reductive Hilbert Modules}};
+M. Engli\v{s} and J. Eschmeier, \href{https://users.math.cas.cz/~englis/85.pdf}{\emph{Geometric Arveson--Douglas Conjecture}}, pp.~1--2;
+and F. Arici, Y. Ge and D. M. Gerontogiannis,
+\href{https://arxiv.org/abs/2610.09836}{\emph{The Geometric Arveson--Douglas Conjecture through Veronese Embeddings}}.
+The preceding references establish special cases or reductions and give
+the conjecture's context. This manuscript and formalization were developed
+with assistance from OpenAI Codex and ChatGPT.
+\end{document}
